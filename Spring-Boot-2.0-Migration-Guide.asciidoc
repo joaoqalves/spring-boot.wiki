@@ -460,6 +460,8 @@ https://lettuce.io/[Lettuce] is now used instead of https://github.com/xetorthio
 
 We still support Jedis. Switch dependencies if you prefer Jedis by excluding `io.lettuce:lettuce-core` and adding `redis.clients:jedis` instead.
 
+NOTE: When using https://lettuce.io/[Lettuce] , the default value for `cacheNullValues` is `true`. In https://github.com/xetorthio/jedis[Jedis] this value was `false`. Therefore, you might want to double check if the new configuration. You can override the default behavior, using `RedisCacheConfiguration` class. 
+
 Connection pooling is optional and, if you are using it, you now need to add `commons-pool2` yourself as Lettuce, contrary to Jedis, does not bring it transitively.
 
 === Elasticsearch
